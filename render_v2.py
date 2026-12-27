@@ -6,11 +6,11 @@ fontpath="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 def font(n): return ImageFont.truetype(fontpath,n)
 def run(*args): subprocess.run(args,check=True)
 scenes=[
-(4,"¿CUÁNTO PAGAS","SIN DARTE CUENTA?", "Cuatro pequeñas cuotas pueden sumar mucho más de lo que imaginas."),
-(8,"CUATRO CUOTAS","CADA MES", "Diez euros con noventa y nueve, dos con noventa y nueve, doce con noventa y nueve y veintinueve con noventa."),
-(8,"EL COSTE REAL","EN DOCE MESES", "Son cincuenta y seis euros con ochenta y siete al mes. En un año, seiscientos ochenta y dos euros con cuarenta y cuatro."),
-(8,"REVISA TUS CUOTAS","¿LAS UTILIZAS?", "Pide a la inteligencia artificial que agrupe tus gastos recurrentes. Usa datos anonimizados y comprueba las sumas."),
-(4,"KERNUVIA","MENOS ESFUERZO", "Revisa antes de cancelar. Guarda este truco.")]
+(4,"REVISA TUS SUSCRIPCIONES","CON CHATGPT","¿Pagas suscripciones que ya no utilizas? Prueba este método."),
+(7,"PASO 1 · PREPARA LOS DATOS","SIN DATOS PERSONALES","Abre ChatGPT y escribe los importes mensuales y la frecuencia de uso. Aquí tienes un ejemplo ficticio."),
+(10,"PASO 2 · COPIA ESTE PROMPT","EN EL CHAT","Pídele que calcule el coste anual de cada servicio y ordene los que no utilizas. Que no invente datos."),
+(9,"PASO 3 · REVISA EL RESULTADO","ANTES DE DECIDIR","En este ejemplo, vídeo y gimnasio no se usan. Revisarlos supone valorar quinientos catorce euros con sesenta y ocho al año. Comprueba los cálculos."),
+(4,"GUARDA EL PROMPT","PARA EL PRÓXIMO MES","Guarda este prompt y repite la revisión cuando quieras.")]
 voice=os.environ.get("PIPER_MODEL")
 with tempfile.TemporaryDirectory() as tmp:
  p=pathlib.Path(tmp)
@@ -27,26 +27,28 @@ with tempfile.TemporaryDirectory() as tmp:
   for frame in range(seconds*FPS):
    t=frame/FPS; im=Image.new("RGB",(W,H),"#101418"); d=ImageDraw.Draw(im)
    def center(s,y,n,c="white"): d.text((W//2,y),s,font=font(n),fill=c,anchor="mt")
-   center("KERNUVIA",100,30,"#BAFF39")
+   d.text((55,100),"@kernuvia",font=font(20),fill="#8D999F")
    center(h1,240,42); center(h2,300,42,"#BAFF39")
-   if i in (0,1):
-    for k,(label,amount) in enumerate(zip(["Música","Nube","Vídeo","Gimnasio"],["10,99","2,99","12,99","29,90"])):
+   if i==1:
+    for k,(label,amount) in enumerate(zip(["Música · diario","Nube · diario","Vídeo · nunca","Gimnasio · nunca"],["10,99","2,99","12,99","29,90"])):
      if t>=k*.65:
       y=420+k*112; d.rounded_rectangle((55,y,665,y+88),18,fill="#253038")
       d.text((78,y+24),label,font=font(30),fill="white")
       d.text((640,y+24),amount+" €",font=font(32),fill="#BAFF39",anchor="rt")
    elif i==2:
-    value=682.44*min(1,t/2)
-    center(f"{value:,.2f}".replace(",","X").replace(".",",").replace("X",".")+" €",540,78,"#BAFF39")
-    center("56,87 € × 12 meses",690,32)
+    d.rounded_rectangle((45,410,675,900),24,fill="#253038")
+    for k,line in enumerate(["Calcula el coste anual de","cada servicio. Ordena los","que no utilizo por coste.","No inventes datos.","Devuelve una tabla."]):
+     if t>=k*.45: center(line,460+k*65,31)
    elif i==3:
-    for k,s in enumerate(["Agrupa gastos recurrentes","Comprueba las sumas","Oculta datos personales"]):
-     if t>=k*.7: center(s,470+k*115,31)
-   else: center("Protege tus datos",550,40); center("Guarda este truco",650,36,"#BAFF39")
+    for k,line in enumerate(["Vídeo: 155,88 €/año","Gimnasio: 358,80 €/año","Total a revisar: 514,68 €"]):
+     if t>=k*.7: center(line,460+k*105,34,"#BAFF39" if k==2 else "white")
+    center("No equivale a ahorro garantizado",830,24)
+   elif i==0: center("¿Qué servicios no usas?",550,40)
+   else: center("Repite cada mes",550,40); center("Kernuvia · IA práctica",650,30,"#BAFF39")
    d.rectangle((55,1080,665,1088),fill="#354048"); d.rectangle((55,1080,55+int(610*(i+t/seconds)/5),1088),fill="#BAFF39")
-   center("EJEMPLO FICTICIO",1130,22)
+   center("DEMOSTRACIÓN SIMULADA",1130,22)
    proc.stdin.write(im.tobytes())
   proc.stdin.close()
   if proc.wait(): raise RuntimeError("Encoding failed")
  (p/"list").write_text("".join(f"file '{i}.mp4'\n" for i in range(len(scenes))))
- run("ffmpeg","-loglevel","error","-y","-f","concat","-safe","0","-i",str(p/"list"),"-c","copy","-movflags","+faststart",str(out/("piloto-02.mp4" if voice else "piloto-02-visual.mp4")))
+ run("ffmpeg","-loglevel","error","-y","-f","concat","-safe","0","-i",str(p/"list"),"-c","copy","-movflags","+faststart",str(out/("piloto-03.mp4" if voice else "piloto-03-visual.mp4")))
