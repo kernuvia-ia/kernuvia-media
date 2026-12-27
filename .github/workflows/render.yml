@@ -25,5 +25,5 @@ jobs:
           PATH=/tmp/piper-env/bin:$PATH PIPER_MODEL=/tmp/voice/es_ES-sharvard-medium.onnx /usr/bin/python3 render_v2.py
       - uses: actions/upload-artifact@v4
         with:
-          name: piloto-02-review
-          path: videos/piloto-02.mp4
+          name: piloto-03-review
+          path: videos/piloto-03.mp4
