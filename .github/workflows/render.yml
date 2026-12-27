@@ -1,0 +1,17 @@
+name: Render Kernuvia
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak python3-pil
+      - run: python3 render.py
+      - run: |
+          git config user.name 'Kernuvia renderer'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add videos/
+          git commit -m 'Render original video' && git push
