@@ -1,0 +1,35 @@
+{
+  "status": "prototype_only",
+  "voice": {
+    "model": "es_ES-sharvard-medium",
+    "speaker": 0,
+    "commercial_clearance": "pending"
+  },
+  "scenes": [
+    {
+      "seconds": 4,
+      "headline": "56,87 € al mes. ¿Y al año?",
+      "visual": "Contador animado de cuatro cuotas ficticias"
+    },
+    {
+      "seconds": 8,
+      "headline": "10,99 + 2,99 + 12,99 + 29,90",
+      "visual": "Movimientos entran uno a uno"
+    },
+    {
+      "seconds": 8,
+      "headline": "682,44 € al año",
+      "visual": "Multiplicación por 12 y desglose animado"
+    },
+    {
+      "seconds": 8,
+      "headline": "¿Cuáles utilizas de verdad?",
+      "visual": "Checklist de revisión, sin recomendar cancelaciones"
+    },
+    {
+      "seconds": 4,
+      "headline": "Revisa tus cuotas. Protege tus datos.",
+      "visual": "Cierre Kernuvia"
+    }
+  ]
+}
