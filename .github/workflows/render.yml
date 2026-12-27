@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - render.py
+      - render_v2.py
+      - .github/workflows/render.yml
 permissions:
   contents: write
 jobs:
@@ -11,8 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak python3-pil fonts-dejavu-core
-      - run: /usr/bin/python3 render.py
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg python3-pil fonts-dejavu-core
+      - run: /usr/bin/python3 render_v2.py
       - run: |
           git config user.name 'Kernuvia renderer'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
