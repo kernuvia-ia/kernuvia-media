@@ -14,9 +14,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg python3-pil fonts-dejavu-core
-      - run: /usr/bin/python3 render_v2.py
       - run: |
-          git config user.name 'Kernuvia renderer'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add videos/
-          git commit -m 'Render original video' && git push
+          python3 -m venv /tmp/piper-env
+          /tmp/piper-env/bin/pip install 'piper-tts>=1.5'
+          mkdir -p /tmp/voice
+          curl -fL https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/sharvard/medium/es_ES-sharvard-medium.onnx -o /tmp/voice/es_ES-sharvard-medium.onnx
+          curl -fL https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/sharvard/medium/es_ES-sharvard-medium.onnx.json -o /tmp/voice/es_ES-sharvard-medium.onnx.json
+          echo 'f1c228def498dbfefe3b946369510748  /tmp/voice/es_ES-sharvard-medium.onnx' | md5sum -c
+          echo 'aa08e0069d839544e3384e39cc9f8b98  /tmp/voice/es_ES-sharvard-medium.onnx.json' | md5sum -c
+          PATH=/tmp/piper-env/bin:$PATH PIPER_MODEL=/tmp/voice/es_ES-sharvard-medium.onnx /usr/bin/python3 render_v2.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: piloto-02-review
+          path: videos/piloto-02.mp4
