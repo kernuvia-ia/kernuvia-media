@@ -2,8 +2,9 @@
   "status": "prototype_only",
   "voice": {
     "model": "es_ES-sharvard-medium",
-    "speaker": 0,
-    "commercial_clearance": "pending"
+    "speaker": 1,
+    "commercial_clearance": "pending",
+    "gender": "female"
   },
   "scenes": [
     {
