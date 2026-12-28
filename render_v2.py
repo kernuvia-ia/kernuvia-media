@@ -6,10 +6,10 @@ fontpath="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 def font(n): return ImageFont.truetype(fontpath,n)
 def run(*args): subprocess.run(args,check=True)
 scenes=[
-(4,"REVISA TUS SUSCRIPCIONES","CON CHATGPT","¿Pagas suscripciones que ya no utilizas? Prueba este método."),
+(4,"REVISA TUS SUSCRIPCIONES","CON CHATGPT","¿Tienes suscripciones que ya no utilizas? Prueba este método."),
 (7,"PASO 1 · PREPARA LOS DATOS","SIN DATOS PERSONALES","Abre ChatGPT y escribe los importes mensuales y la frecuencia de uso. Aquí tienes un ejemplo ficticio."),
 (10,"PASO 2 · COPIA ESTE PROMPT","EN EL CHAT","Pídele que calcule el coste anual de cada servicio y ordene los que no utilizas. Que no invente datos."),
-(9,"PASO 3 · REVISA EL RESULTADO","ANTES DE DECIDIR","En este ejemplo, vídeo y gimnasio no se usan. Revisarlos supone valorar quinientos catorce euros con sesenta y ocho al año. Comprueba los cálculos."),
+(9,"PASO 3 · REVISA EL RESULTADO","ANTES DE DECIDIR","En este ejemplo, no se usan dos servicios: vídeo y gimnasio. Revisa el coste anual que aparece en pantalla. Comprueba los cálculos."),
 (4,"GUARDA EL PROMPT","PARA EL PRÓXIMO MES","Guarda este prompt y repite la revisión cuando quieras.")]
 voice=os.environ.get("PIPER_MODEL")
 with tempfile.TemporaryDirectory() as tmp:
@@ -19,12 +19,12 @@ with tempfile.TemporaryDirectory() as tmp:
   if voice:
    subprocess.run(["piper","--model",voice,"--speaker","1","--output_file",str(wav)],input=narration.encode(),check=True)
    duration=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=nw=1:nk=1",str(wav)]))
-   seconds=max(seconds,math.ceil(duration+.7))
+   seconds=math.ceil((duration+.9)*FPS)/FPS
   cmd=["ffmpeg","-loglevel","error","-y","-f","rawvideo","-pixel_format","rgb24","-video_size",f"{W}x{H}","-framerate",str(FPS),"-i","pipe:0"]
-  if voice: cmd+=["-i",str(wav),"-af","adelay=400:all=1,apad","-c:a","aac"]
+  if voice: cmd+=["-i",str(wav),"-af","adelay=650:all=1,apad","-c:a","aac"]
   cmd+=["-t",str(seconds),"-c:v","libx264","-preset","fast","-pix_fmt","yuv420p",str(p/f"{i}.mp4")]
   proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
-  for frame in range(seconds*FPS):
+  for frame in range(round(seconds*FPS)):
    t=frame/FPS; im=Image.new("RGB",(W,H),"#101418"); d=ImageDraw.Draw(im)
    def center(s,y,n,c="white"): d.text((W//2,y),s,font=font(n),fill=c,anchor="mt")
    d.text((55,100),"@kernuvia",font=font(20),fill="#8D999F")
