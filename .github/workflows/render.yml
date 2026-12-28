@@ -3,32 +3,50 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - render.py
-      - render_v2.py
-      - validate_audio.py
+      - render_v3.py
+      - validate_v3.py
       - .github/workflows/render.yml
 permissions:
   contents: write
+concurrency:
+  group: kernuvia-render
+  cancel-in-progress: false
 jobs:
   render:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg python3-pil fonts-dejavu-core
       - run: |
           python3 -m venv /tmp/piper-env
-          /tmp/piper-env/bin/pip install 'piper-tts>=1.5'
+          /tmp/piper-env/bin/pip install 'piper-tts>=1.5' 'faster-whisper==1.2.1'
           mkdir -p /tmp/voice
           curl -fL https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/sharvard/medium/es_ES-sharvard-medium.onnx -o /tmp/voice/es_ES-sharvard-medium.onnx
           curl -fL https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/sharvard/medium/es_ES-sharvard-medium.onnx.json -o /tmp/voice/es_ES-sharvard-medium.onnx.json
           echo 'f1c228def498dbfefe3b946369510748  /tmp/voice/es_ES-sharvard-medium.onnx' | md5sum -c
           echo 'aa08e0069d839544e3384e39cc9f8b98  /tmp/voice/es_ES-sharvard-medium.onnx.json' | md5sum -c
-          PATH=/tmp/piper-env/bin:$PATH PIPER_MODEL=/tmp/voice/es_ES-sharvard-medium.onnx /usr/bin/python3 render_v2.py
-      - run: |
-          /tmp/piper-env/bin/pip install faster-whisper
-          /tmp/piper-env/bin/python validate_audio.py videos/piloto-03.mp4
+          PATH=/tmp/piper-env/bin:$PATH PIPER_MODEL=/tmp/voice/es_ES-sharvard-medium.onnx /usr/bin/python3 render_v3.py
+      - run: /tmp/piper-env/bin/python validate_v3.py videos/piloto-04.mp4
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: piloto-03-review
-          path: videos/piloto-03.mp4
+          name: piloto-04-review
+          path: |
+            videos/piloto-04.mp4
+            videos/piloto-04.srt
+            videos/piloto-04-cues.json
+            videos/piloto-04-qa.json
+          if-no-files-found: error
+      # Public repository is already the media delivery source. No social publication here.
+      # Store only an automatically accepted candidate, not an unvalidated or failed render.
+      - name: Persist accepted candidate for direct Buffer ingest
+        if: success() && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos/piloto-04.mp4 videos/piloto-04.srt videos/piloto-04-cues.json videos/piloto-04-qa.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Store validated pilot 04 and quality evidence"
+            git push origin HEAD:main
+          fi
