@@ -19,9 +19,9 @@ with tempfile.TemporaryDirectory() as tmp:
   if voice:
    subprocess.run(["piper","--model",voice,"--speaker","1","--output_file",str(wav)],input=narration.encode(),check=True)
    duration=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=nw=1:nk=1",str(wav)]))
-   seconds=max(seconds,math.ceil(duration+.4))
+   seconds=max(seconds,math.ceil(duration+.7))
   cmd=["ffmpeg","-loglevel","error","-y","-f","rawvideo","-pixel_format","rgb24","-video_size",f"{W}x{H}","-framerate",str(FPS),"-i","pipe:0"]
-  if voice: cmd+=["-i",str(wav),"-af","apad","-c:a","aac"]
+  if voice: cmd+=["-i",str(wav),"-af","adelay=400:all=1,apad","-c:a","aac"]
   cmd+=["-t",str(seconds),"-c:v","libx264","-preset","fast","-pix_fmt","yuv420p",str(p/f"{i}.mp4")]
   proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
   for frame in range(seconds*FPS):
