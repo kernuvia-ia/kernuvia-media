@@ -7,7 +7,10 @@ scenes=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Ass
 def words(s):
  return re.findall(r"\w+",unicodedata.normalize("NFKD",s.lower()).encode("ascii","ignore").decode())
 model=WhisperModel("small",device="cpu",compute_type="int8")
-segments,_=model.transcribe(video,language="es",beam_size=5,word_timestamps=True)
+import numpy as np
+pcm=subprocess.check_output(["ffmpeg","-v","error","-i",video,"-vn","-ac","1","-ar","16000","-f","f32le","pipe:1"])
+audio=np.frombuffer(pcm,dtype=np.float32).copy()
+segments,_=model.transcribe(audio,language="es",beam_size=5,word_timestamps=True)
 segments=list(segments)
 actual=words(" ".join(s.text for s in segments))
 expected=words(" ".join(s[3] for s in scenes))
