@@ -1,0 +1,14 @@
+{
+  "duration": 27.32,
+  "format": "720x1280 H264 AAC",
+  "subtitles": 10,
+  "transcription_similarity": 0.9863013698630136,
+  "opening_similarity": 1.0,
+  "first_speech_s": 0.1004375,
+  "max_silence_s": 0,
+  "peak": 0.7536944150924683,
+  "rms": 0.1375541090965271,
+  "transcription": " Pagas por cosas que ya no usas.  Prueba este truco con inteligencia artificial.  Abre tu chat de inteligencia artificial.  Escribe cuánto pagas al mes y qué servicios utilizas.  Copia la instrucción que ves en pantalla.  Pide el coste anual y los servicios que no usas.  Aquí aparecen dos cuotas que podrías revisar.  Suman más de 500 euros al año.  Comprueba las cifras antes de cancelar nada.  Guarda esta idea para tu próxima revisión.",
+  "expected": "¿Pagas por cosas que ya no usas? Prueba este truco con inteligencia artificial. Abre tu chat de inteligencia artificial. Escribe cuánto pagas al mes y qué servicios utilizas. Copia la instrucción que ves en pantalla. Pide el coste anual y los servicios que no usas. Aquí aparecen dos cuotas que podrías revisar. Suman más de quinientos euros al año. Comprueba las cifras antes de cancelar nada. Guarda esta idea para tu próxima revisión.",
+  "pass": true
+}
