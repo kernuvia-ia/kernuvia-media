@@ -1,0 +1,8 @@
+[
+ {"id":"hook","text":"¿Cuánto dinero se te escapa cada mes sin darte cuenta?"},
+ {"id":"inputs","text":"Abre tu chat de inteligencia artificial e introduce tus cuotas mensuales y cuáles utilizas."},
+ {"id":"prompt","text":"Pídele que calcule el coste anual y destaque las que no usas."},
+ {"id":"annual","text":"En este ejemplo, una plataforma de vídeo y un gimnasio suman quinientos catorce euros con sesenta y ocho céntimos al año."},
+ {"id":"verify","text":"Comprueba las cifras y las condiciones antes de cancelar. No compartas datos bancarios."},
+ {"id":"cta","text":"Guarda este truco y revisa tus suscripciones este mes."}
+]
