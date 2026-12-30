@@ -1,0 +1,44 @@
+[
+  {
+    "id": "hook",
+    "expected": "¿Cuánto dinero se te escapa cada mes sin darte cuenta?",
+    "heard": "Cuanto dinero se te escapa cada mes sin darte cuenta.",
+    "similarity": 1.0,
+    "seconds": 3.466666666666667
+  },
+  {
+    "id": "inputs",
+    "expected": "Abre tu chat de inteligencia artificial e introduce tus cuotas mensuales y cuáles utilizas.",
+    "heard": "Abre tu chat de inteligencia artificial de introduce tus cuotas mensuales y cuáles utilizas.",
+    "similarity": 0.9285714285714286,
+    "seconds": 5.933333333333334
+  },
+  {
+    "id": "prompt",
+    "expected": "Pídele que calcule el coste anual y destaque las que no usas.",
+    "heard": "Vídele que calcula el coste anual y destaque las que no usas.",
+    "similarity": 0.8333333333333334,
+    "seconds": 3.6
+  },
+  {
+    "id": "annual",
+    "expected": "En este ejemplo, una plataforma de vídeo y un gimnasio suman quinientos catorce euros con sesenta y ocho céntimos al año.",
+    "heard": "En este ejemplo, una plataforma de vídeo y un gimnasio suman 514 euros con 60 y 8 centimos al año.",
+    "similarity": 0.8292682926829268,
+    "seconds": 7.7
+  },
+  {
+    "id": "verify",
+    "expected": "Comprueba las cifras y las condiciones antes de cancelar. No compartas datos bancarios.",
+    "heard": "Comprueba las cifas y las condiciones antes de cancelar, no compartas datos bancarios.",
+    "similarity": 0.9230769230769231,
+    "seconds": 5.3
+  },
+  {
+    "id": "cta",
+    "expected": "Guarda este truco y revisa tus suscripciones este mes.",
+    "heard": "Guarda este truco y divisa tus suscripciones este mes.",
+    "similarity": 0.8888888888888888,
+    "seconds": 3.9
+  }
+]
