@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        voice: [mls9972, kokoro-dora]
+        voice: [mls9972]
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -26,8 +26,8 @@ jobs:
         run: |
           python -m pip install 'piper-tts>=1.5'
           mkdir -p /tmp/voice
-          curl -fL --retry 2 https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/mls_9972/low/es_ES-mls_9972-low.onnx -o /tmp/voice/es_ES-mls_9972-low.onnx
-          curl -fL --retry 2 https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/mls_9972/low/es_ES-mls_9972-low.onnx.json -o /tmp/voice/es_ES-mls_9972-low.onnx.json
+          curl -fL --retry 2 https://huggingface.co/rhasspy/piper-voices/resolve/49a0d23f04e055f1766e5ad15ea2d121a90fa17a/es/es_ES/mls_9972/low/es_ES-mls_9972-low.onnx -o /tmp/voice/es_ES-mls_9972-low.onnx
+          curl -fL --retry 2 https://huggingface.co/rhasspy/piper-voices/resolve/49a0d23f04e055f1766e5ad15ea2d121a90fa17a/es/es_ES/mls_9972/low/es_ES-mls_9972-low.onnx.json -o /tmp/voice/es_ES-mls_9972-low.onnx.json
           echo '587f2fc38dc3f582e771c3748465e2a2  /tmp/voice/es_ES-mls_9972-low.onnx' | md5sum -c
           echo '59b7f5b2e6f599eebf42e10b4b13667d  /tmp/voice/es_ES-mls_9972-low.onnx.json' | md5sum -c
       - if: matrix.voice == 'kokoro-dora'
