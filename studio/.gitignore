@@ -1,0 +1,4 @@
+node_modules/
+public/narration.wav
+*.mp4
+__pycache__/
